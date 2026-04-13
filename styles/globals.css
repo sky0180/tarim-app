@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: theme('colors.zeytun.600');
+    --color-primary-dark: theme('colors.zeytun.800');
+    --color-accent: theme('colors.toprak.500');
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    @apply text-stone-800;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-zeytun-600 hover:bg-zeytun-700 text-white font-medium
+           px-4 py-2 rounded-xl transition-all duration-200
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-zeytun-50 text-zeytun-700 font-medium
+           px-4 py-2 rounded-xl transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-stone-200 p-5 shadow-sm;
+  }
+
+  .input {
+    @apply w-full border border-stone-300 rounded-xl px-3 py-2.5
+           focus:outline-none focus:ring-2 focus:ring-zeytun-400 focus:border-transparent
+           bg-white text-stone-800 placeholder:text-stone-400
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-stone-600 mb-1;
+  }
+
+  .badge-saglikli  { @apply bg-zeytun-100 text-zeytun-700 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-hasta     { @apply bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-hasat     { @apply bg-toprak-100 text-toprak-700 text-xs px-2 py-0.5 rounded-full font-medium; }
+}
